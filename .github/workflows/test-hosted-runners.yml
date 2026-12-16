@@ -50,8 +50,9 @@ jobs:
 
     - name: Compare files
       run: |
-        rm artifact/.hidden
-        diff -qr artifact artifact2
+        cp -RL artifact expected
+        rm expected/.hidden
+        diff -qr expected artifact2
       shell: bash
 
     - name: Check for absence of symlinks
@@ -94,7 +95,9 @@ jobs:
       shell: bash
 
     - name: Compare files
-      run: diff -qr artifact artifact2
+      run: |
+        cp -RL artifact expected
+        diff -qr expected artifact2
       shell: bash
 
     - name: Check for absence of symlinks
