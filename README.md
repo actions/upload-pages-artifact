@@ -63,7 +63,9 @@ While choosing to use this action as part of your approach to deploying to GitHu
 However, if you _**do not**_ choose to use this action but still want to deploy to Pages using an Actions workflow, then you must upload an Actions artifact that meets the following criteria:
 
 - Be named `github-pages`
-- Be a single [`gzip` archive][gzip] containing a single [`tar` file][tar]
+- Contain a single uncompressed [`tar` file][tar]
+
+If you use [`actions/upload-artifact`](https://github.com/actions/upload-artifact) with its default archive settings, pass the `.tar` file directly to the action. It packages the file for upload. Do not gzip the tar file first.
 
 The [`tar` file][tar] must:
 
@@ -95,6 +97,5 @@ The scripts and documentation in this project are released under the [MIT Licens
 [draft-release]: .github/workflows/draft-release.yml
 [release]: .github/workflows/release.yml
 [release-workflow-runs]: https://github.com/actions/upload-pages-artifact/actions/workflows/release.yml
-[gzip]: https://en.wikipedia.org/wiki/Gzip
 [tar]: https://en.wikipedia.org/wiki/Tar_(computing)
 [pages-usage-limits]: https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#usage-limits
